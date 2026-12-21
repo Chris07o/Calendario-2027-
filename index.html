@@ -280,7 +280,7 @@ async function loadMessages(){
   console.error(error);
   document.getElementById("messageText").textContent =
    "No se pudieron cargar los mensajes. Revisa la conexión con Supabase.";
-  status.textContent = "Error de conexión.";
+  status.textContent = "Error: " + error.message;
  }
 }
 
