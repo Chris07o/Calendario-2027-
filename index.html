@@ -1,1 +1,116 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nuestro 2027 💚</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#10251c;color:#f4f5e9;
+ font-family:Arial,sans-serif;text-align:center;
+ padding:20px;
+}
+main{
+ max-width:480px;margin:25px auto;padding:24px;
+ background:#19392a;border:1px solid #64866b;
+ border-radius:22px;
+}
+h1{color:#c5e5b8}
+h2{color:#e0eacb}
+.calendar{
+ display:grid;grid-template-columns:repeat(7,1fr);
+ gap:5px;margin-top:20px;
+}
+.day,.date{
+ padding:10px 2px;border-radius:8px;
+}
+.day{color:#c5e5b8;font-size:12px}
+.date{background:#28513a}
+.empty{background:transparent}
+.message{
+ margin-top:25px;padding:18px;
+ background:#244a34;border-radius:14px;
+ line-height:1.6;
+}
+#status{color:#d8e9ce}
+</style>
+</head>
+<body>
+<main>
+<h1>Nuestro 2027 💚</h1>
+<p>Un año lleno de momentos bonitos.</p>
+<h2 id="month">Cargando...</h2>
+<div id="calendar" class="calendar"></div>
+<div id="message" class="message">
+<p id="status">Preparando tu sorpresa...</p>
+</div>
+</main>
+
+<script>
+const SUPABASE_URL = "https://ebbomypqjzujmhtqhqfw.supabase.co/rest/v1/";
+const SUPABASE_KEY = "sb_publishable_E4HpbzNLab7Hokb8iOkWQQ_2cs_Zzfq";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const months = [
+ "Enero","Febrero","Marzo","Abril",
+ "Mayo","Junio","Julio","Agosto",
+ "Septiembre","Octubre","Noviembre","Diciembre"
+];
+
+function showCalendar(month){
+ const year=2027;
+ document.getElementById("month").textContent=months[month-1]+" 2027";
+ const calendar=document.getElementById("calendar");
+ calendar.innerHTML="";
+ ["L","M","X","J","V","S","D"].forEach(d=>{
+  const el=document.createElement("div");
+  el.className="day";
+  el.textContent=d;
+  calendar.appendChild(el);
+ });
+ const first=new Date(year,month-1,1);
+ const offset=(first.getDay()+6)%7;
+ for(let i=0;i<offset;i++){
+  const el=document.createElement("div");
+  el.className="empty";
+  calendar.appendChild(el);
+ }
+ const total=new Date(year,month,0).getDate();
+ for(let d=1;d<=total;d++){
+  const el=document.createElement("div");
+  el.className="date";
+  el.textContent=d;
+  calendar.appendChild(el);
+ }
+}
+
+async function start(){
+ try{
+  const {data,error}=await db.rpc("get_current_month_message");
+  if(error) throw error;
+  if(!data || data.length===0){
+   document.getElementById("month").textContent="Nuestro 2027 💚";
+   document.getElementById("status").textContent=
+    "Este calendario estará disponible durante 2027. 💚";
+   return;
+  }
+  const item=data[0];
+  showCalendar(item.month_number);
+  document.getElementById("status").textContent=item.message;
+ }catch(e){
+  document.getElementById("status").textContent=
+   "No se pudo cargar la sorpresa. Inténtalo más tarde.";
+  console.error(e);
+ }
+}
+start();
+</script>
+</body>
+</html>
