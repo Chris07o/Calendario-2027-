@@ -3,114 +3,200 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro 2027 💚</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#10251c;color:#f4f5e9;
- font-family:Arial,sans-serif;text-align:center;
- padding:20px;
+ margin:0;
+ min-height:100vh;
+ font-family:Georgia,serif;
+ background:linear-gradient(145deg,#092d22,#174c36,#0b241c);
+ color:#f7f0d8;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:22px;
 }
-main{
- max-width:480px;margin:25px auto;padding:24px;
- background:#19392a;border:1px solid #64866b;
+.card{
+ width:100%;
+ max-width:440px;
+ text-align:center;
+ padding:32px 22px;
+ border:1px solid #c6a85c;
  border-radius:22px;
+ background:rgba(7,28,21,.88);
+ box-shadow:0 0 35px #0008;
 }
-h1{color:#c5e5b8}
-h2{color:#e0eacb}
-.calendar{
- display:grid;grid-template-columns:repeat(7,1fr);
- gap:5px;margin-top:20px;
+.star{color:#d8bd72;font-size:24px}
+h1{font-size:34px;color:#e2ca83;margin:15px 0}
+h2{color:#e2ca83;font-size:23px}
+p{line-height:1.7}
+button{
+ background:#c6a85c;
+ color:#142b20;
+ border:0;
+ border-radius:25px;
+ padding:13px 24px;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:15px;
 }
-.day,.date{
- padding:10px 2px;border-radius:8px;
+button:disabled{opacity:.6}
+.hidden{display:none}
+.months{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin:22px 0;
 }
-.day{color:#c5e5b8;font-size:12px}
-.date{background:#28513a}
-.empty{background:transparent}
-.message{
- margin-top:25px;padding:18px;
- background:#244a34;border-radius:14px;
- line-height:1.6;
+.month{
+ padding:13px 5px;
+ border:1px solid #9c8952;
+ border-radius:12px;
+ font-size:14px;
 }
-#status{color:#d8e9ce}
+.unlocked{background:#285c40}
+.locked{opacity:.45}
+#message{
+ margin-top:22px;
+ padding:20px;
+ border:1px solid #c6a85c;
+ border-radius:15px;
+ line-height:1.7;
+}
+.small{font-size:13px;color:#cfc8aa}
 </style>
 </head>
 <body>
-<main>
-<h1>Nuestro 2027 💚</h1>
-<p>Un año lleno de momentos bonitos.</p>
-<h2 id="month">Cargando...</h2>
-<div id="calendar" class="calendar"></div>
-<div id="message" class="message">
-<p id="status">Preparando tu sorpresa...</p>
-</div>
+
+<main class="card">
+ <div class="star">✦ ✧ ✦</div>
+
+ <section id="cover">
+  <h1>Nuestro 2027</h1>
+  <p>Un pequeño detalle para acompañarte durante todo un año.</p>
+  <div class="star">❀</div>
+  <h2>Para ti 💚</h2>
+  <p>Me alegra haberte conocido. Quiero que sepas que siempre podrás contar con yo y espero que sigamos compartiendo muchos momentos, hasta en todas las demás vidas que tengamos.</p>
+  <p class="small">Doce meses, doce pequeños mensajes y una amistad que espero conservar.</p>
+  <button disabled>El calendario se abre el 1 de enero</button>
+ </section>
+
+ <section id="calendar" class="hidden">
+  <h1>Calendario 2027</h1>
+  <p>Un mensajito para cada mes 💚</p>
+  <div class="months" id="months"></div>
+  <div id="message">Cargando tu mensaje...</div>
+ </section>
+
+ <section id="finished" class="hidden">
+  <h1>Gracias por este año 💚</h1>
+  <p>Has llegado al último mes de nuestro calendario.</p>
+  <p>Gracias por formar parte de este 2027.</p>
+ </section>
+
+ <div class="star">✦ ✧ ✦</div>
 </main>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://ebbomypqjzujmhtqhqfw.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_E4HpbzNLab7Hokb8iOkWQQ_2cs_Zzfq";
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-const months = [
- "Enero","Febrero","Marzo","Abril",
- "Mayo","Junio","Julio","Agosto",
- "Septiembre","Octubre","Noviembre","Diciembre"
+const meses = [
+ "Enero","Febrero","Marzo","Abril","Mayo","Junio",
+ "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"
 ];
 
-function showCalendar(month){
- const year=2027;
- document.getElementById("month").textContent=months[month-1]+" 2027";
- const calendar=document.getElementById("calendar");
- calendar.innerHTML="";
- ["L","M","X","J","V","S","D"].forEach(d=>{
-  const el=document.createElement("div");
-  el.className="day";
-  el.textContent=d;
-  calendar.appendChild(el);
- });
- const first=new Date(year,month-1,1);
- const offset=(first.getDay()+6)%7;
- for(let i=0;i<offset;i++){
-  const el=document.createElement("div");
-  el.className="empty";
-  calendar.appendChild(el);
+const mensajes = [
+ "Que este año te traiga muchas cosas bonitas y que puedas cumplir tus metas.",
+ "No te olvides de que eres mi perra y yo soy tu dueña.",
+ "Sigue siendo así de pendejo, no pierdas esa esencia que te caracteriza.",
+ "No te rindas, sigue adelante y lucha por lo que quieres.",
+ "No te olvides de ladrar, que para eso eres mi perra.",
+ "Mitad de año y todavía quedan muchas cosas bonitas por vivir.",
+ "Sigue siendo tú, no cambies tu forma de ser por nadie.",
+ "Pon pared, que ya te conozco.",
+ "Nunca pierdas esa esencia tuya, sigue siendo igual de especial.",
+ "Gracias por formar parte de mis días y por esta amistad tan bonita.",
+ "No te olvides de mí ni de todas las tonterías que compartimos.",
+ "Gracias por otro año de amistad. Espero que sigamos compartiendo muchos más momentos."
+];
+
+function fechaEcuador(){
+ const partes = new Intl.DateTimeFormat("en-US",{
+  timeZone:"America/Guayaquil",
+  year:"numeric",month:"numeric",day:"numeric"
+ }).formatToParts(new Date());
+
+ const obtener = tipo => Number(partes.find(p=>p.type===tipo).value);
+ return {
+  year:obtener("year"),
+  month:obtener("month"),
+  day:obtener("day")
+ };
+}
+
+async function iniciar(){
+ const fecha=fechaEcuador();
+
+ if(fecha.year<2027){
+  document.getElementById("cover").classList.remove("hidden");
+  return;
  }
- const total=new Date(year,month,0).getDate();
- for(let d=1;d<=total;d++){
-  const el=document.createElement("div");
-  el.className="date";
-  el.textContent=d;
-  calendar.appendChild(el);
+
+ document.getElementById("cover").classList.add("hidden");
+
+ if(fecha.year>2027){
+  document.getElementById("finished").classList.remove("hidden");
+  return;
+ }
+
+ document.getElementById("calendar").classList.remove("hidden");
+
+ const contenedor=document.getElementById("months");
+ contenedor.innerHTML="";
+
+ meses.forEach((nombre,i)=>{
+  const elemento=document.createElement("div");
+  elemento.className="month "+(i+1<=fecha.month?"unlocked":"locked");
+  elemento.textContent=(i+1<=fecha.month?"✦ ":"🔒 ")+nombre;
+  contenedor.appendChild(elemento);
+ });
+
+ const caja=document.getElementById("message");
+
+ try{
+  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  const {data,error}=await db.rpc("get_current_month_message");
+
+  if(error) throw error;
+
+  const registro=Array.isArray(data)?data[0]:data;
+
+  if(!registro){
+   caja.textContent="Tu mensaje todavía no está disponible.";
+   return;
+  }
+
+  const texto=registro.message ?? registro.mensaje ??
+               registro.monthly_message ?? registro.content;
+
+  if(!texto) throw new Error("No se encontró el texto del mensaje.");
+
+  caja.innerHTML="<h2>"+meses[fecha.month-1]+"</h2>";
+  const parrafo=document.createElement("p");
+  parrafo.textContent=texto;
+  caja.appendChild(parrafo);
+
+ }catch(error){
+  caja.textContent="No se pudo cargar el mensaje. Revisa la conexión.";
+  console.error(error);
  }
 }
 
-async function start(){
- try{
-  const {data,error}=await db.rpc("get_current_month_message");
-  if(error) throw error;
-  if(!data || data.length===0){
-   document.getElementById("month").textContent="Nuestro 2027 💚";
-   document.getElementById("status").textContent=
-    "Este calendario estará disponible durante 2027. 💚";
-   return;
-  }
-  const item=data[0];
-  showCalendar(item.month_number);
-  document.getElementById("status").textContent=item.message;
- }catch(e){
-  document.getElementById("status").textContent=
-   "No se pudo cargar la sorpresa. Inténtalo más tarde.";
-  console.error(e);
- }
-}
-start();
+iniciar();
 </script>
 </body>
 </html>
