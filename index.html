@@ -5,8 +5,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Nuestro 2027 💚</title>
+
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  min-height:100vh;
@@ -18,6 +20,7 @@ body{
  align-items:center;
  padding:22px;
 }
+
 .card{
  width:100%;
  max-width:440px;
@@ -28,10 +31,12 @@ body{
  background:rgba(7,28,21,.88);
  box-shadow:0 0 35px #0008;
 }
+
 .star{color:#d8bd72;font-size:24px}
 h1{font-size:34px;color:#e2ca83;margin:15px 0}
 h2{color:#e2ca83;font-size:23px}
 p{line-height:1.7}
+
 button{
  background:#c6a85c;
  color:#142b20;
@@ -41,36 +46,140 @@ button{
  font-size:16px;
  font-weight:bold;
  margin-top:15px;
+ cursor:pointer;
 }
-button:disabled{opacity:.6}
-.hidden{display:none}
-.months{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin:22px 0;
-}
-.month{
- padding:13px 5px;
- border:1px solid #9c8952;
- border-radius:12px;
- font-size:14px;
-}
-.unlocked{background:#285c40}
-.locked{opacity:.45}
-#message{
- margin-top:22px;
- padding:20px;
- border:1px solid #c6a85c;
- border-radius:15px;
- line-height:1.7;
-}
+
+.hidden{display:none!important}
 .small{font-size:13px;color:#cfc8aa}
+
+.calendar{
+ --bg:#202326;
+ --accent:#aeb7bd;
+ --soft:#42494e;
+ --ink:#f0eee8;
+ margin-top:20px;
+ padding:18px 12px;
+ border:1px solid var(--accent);
+ border-radius:18px;
+ background:var(--bg);
+ color:var(--ink);
+ transition:background .2s;
+}
+
+.calendar h2{
+ color:var(--accent);
+ margin:4px 0 16px;
+ font-size:25px;
+}
+
+.calendar-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
+}
+
+.arrow{
+ width:42px;
+ height:42px;
+ padding:0;
+ margin:0;
+ border:1px solid var(--accent);
+ background:var(--soft);
+ color:var(--ink);
+ font-size:25px;
+ border-radius:50%;
+}
+
+.weekdays,.days{
+ display:grid;
+ grid-template-columns:repeat(7,1fr);
+ gap:5px;
+}
+
+.weekdays{
+ margin-bottom:9px;
+ color:var(--accent);
+ font-size:12px;
+}
+
+.weekdays div{padding:5px 0}
+
+.day{
+ min-height:39px;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ border-radius:9px;
+ font-size:14px;
+ position:relative;
+}
+
+.day.empty{visibility:hidden}
+
+.day.special{
+ background:var(--soft);
+ border:1px solid var(--accent);
+ font-weight:bold;
+}
+
+.heart{
+ color:#d99ba4;
+ font-size:12px;
+ margin-left:2px;
+ line-height:1;
+}
+
+.message{
+ margin-top:18px;
+ padding:19px 15px;
+ border:1px solid var(--accent);
+ border-radius:14px;
+ background:var(--soft);
+ color:var(--ink);
+ line-height:1.8;
+ font-size:15px;
+}
+
+.decoration{
+ color:var(--accent);
+ font-size:19px;
+ margin:10px 0;
+ letter-spacing:5px;
+}
+
+#status{
+ font-size:13px;
+ color:#cfc8aa;
+ margin-top:12px;
+}
+
+/* Diseños mensuales discretos */
+.jan{--bg:#202326;--accent:#aeb7bd;--soft:#3c4449;--ink:#f0eee8}
+.feb{--bg:#292126;--accent:#bd8997;--soft:#49323c;--ink:#f3e9eb}
+.mar{--bg:#202923;--accent:#91a68f;--soft:#39483d;--ink:#edf0e9}
+.apr{--bg:#27242d;--accent:#a99bbd;--soft:#443d50;--ink:#eeeaf2}
+.may{--bg:#2a2228;--accent:#c09aa7;--soft:#493741;--ink:#f2e9ed}
+.jun{--bg:#292720;--accent:#b5a276;--soft:#494333;--ink:#f0ecdf}
+.jul{--bg:#202630;--accent:#91a5bd;--soft:#394555;--ink:#eaf0f5}
+.aug{--bg:#20292b;--accent:#8daeb0;--soft:#39494b;--ink:#eaf0ef}
+.sep{--bg:#252923;--accent:#a3a88a;--soft:#414638;--ink:#eff0e7}
+.oct{--bg:#20211f;--accent:#a28d6c;--soft:#403c32;--ink:#eee9df}
+.nov{--bg:#292520;--accent:#ae9278;--soft:#494034;--ink:#f0e9df}
+.dec{--bg:#252126;--accent:#b99a78;--soft:#45343a;--ink:#f0e9df}
+
+#messageTitle{
+ color:var(--accent);
+ font-size:18px;
+ margin-bottom:8px;
+}
+
 </style>
 </head>
-<body>
 
+<body>
 <main class="card">
+
  <div class="star">✦ ✧ ✦</div>
 
  <section id="cover">
@@ -80,14 +189,36 @@ button:disabled{opacity:.6}
   <h2>Para ti 💚</h2>
   <p>Me alegra haberte conocido. Quiero que sepas que siempre podrás contar con yo y espero que sigamos compartiendo muchos momentos, hasta en todas las demás vidas que tengamos.</p>
   <p class="small">Doce meses, doce pequeños mensajes y una amistad que espero conservar.</p>
-  <button disabled>El calendario se abre el 1 de enero</button>
+  <button id="openButton" onclick="openCalendar()">El calendario se abre el 1 de enero</button>
  </section>
 
  <section id="calendar" class="hidden">
   <h1>Calendario 2027</h1>
   <p>Un mensajito para cada mes 💚</p>
-  <div class="months" id="months"></div>
-  <div id="message">Cargando tu mensaje...</div>
+
+  <div id="calendarBox" class="calendar jan">
+   <div class="decoration" id="decoration">✧ ✦ ✧</div>
+
+   <div class="calendar-top">
+    <button class="arrow" onclick="changeMonth(-1)" aria-label="Mes anterior">‹</button>
+    <h2 id="monthName">Enero</h2>
+    <button class="arrow" onclick="changeMonth(1)" aria-label="Mes siguiente">›</button>
+   </div>
+
+   <div class="weekdays">
+    <div>DOM</div><div>LUN</div><div>MAR</div>
+    <div>MIÉ</div><div>JUE</div><div>VIE</div><div>SÁB</div>
+   </div>
+
+   <div class="days" id="days"></div>
+
+   <div class="message">
+    <div id="messageTitle">Un mensaje para ti</div>
+    <div id="messageText">Cargando...</div>
+   </div>
+  </div>
+
+  <div id="status"></div>
  </section>
 
  <section id="finished" class="hidden">
@@ -100,103 +231,119 @@ button:disabled{opacity:.6}
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
 const SUPABASE_URL = "https://ebbomypqjzujmhtqhqfw.supabase.co/rest/v1/";
 const SUPABASE_KEY = "sb_publishable_E4HpbzNLab7Hokb8iOkWQQ_2cs_Zzfq";
 
-const meses = [
- "Enero","Febrero","Marzo","Abril","Mayo","Junio",
- "Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+const months = [
+ {name:"Enero",theme:"jan",decoration:"✧ ✦ ✧"},
+ {name:"Febrero",theme:"feb",decoration:"♡ ✧ ♡"},
+ {name:"Marzo",theme:"mar",decoration:"❀ ✿ ❀"},
+ {name:"Abril",theme:"apr",decoration:"✿ ✧ ✿"},
+ {name:"Mayo",theme:"may",decoration:"❀ ✿ ❀"},
+ {name:"Junio",theme:"jun",decoration:"☼ ✧ ☼"},
+ {name:"Julio",theme:"jul",decoration:"✦ ⋆ ✦"},
+ {name:"Agosto",theme:"aug",decoration:"☁ ✧ ☁"},
+ {name:"Septiembre",theme:"sep",decoration:"❀ ✧ ❀"},
+ {name:"Octubre",theme:"oct",decoration:"🕸 ✦ 🦇"},
+ {name:"Noviembre",theme:"nov",decoration:"✧ 🍂 ✧"},
+ {name:"Diciembre",theme:"dec",decoration:"✦ ❄ ✦"}
 ];
 
-const mensajes = [
- "Que este año te traiga muchas cosas bonitas y que puedas cumplir tus metas.",
- "No te olvides de que eres mi perra y yo soy tu dueña.",
- "Sigue siendo así de pendejo, no pierdas esa esencia que te caracteriza.",
- "No te rindas, sigue adelante y lucha por lo que quieres.",
- "No te olvides de ladrar, que para eso eres mi perra.",
- "Mitad de año y todavía quedan muchas cosas bonitas por vivir.",
- "Sigue siendo tú, no cambies tu forma de ser por nadie.",
- "Pon pared, que ya te conozco.",
- "Nunca pierdas esa esencia tuya, sigue siendo igual de especial.",
- "Gracias por formar parte de mis días y por esta amistad tan bonita.",
- "No te olvides de mí ni de todas las tonterías que compartimos.",
- "Gracias por otro año de amistad. Espero que sigamos compartiendo muchos más momentos."
-];
+let currentMonth = 0;
+let messages = {};
 
-function fechaEcuador(){
- const partes = new Intl.DateTimeFormat("en-US",{
-  timeZone:"America/Guayaquil",
-  year:"numeric",month:"numeric",day:"numeric"
- }).formatToParts(new Date());
-
- const obtener = tipo => Number(partes.find(p=>p.type===tipo).value);
- return {
-  year:obtener("year"),
-  month:obtener("month"),
-  day:obtener("day")
- };
-}
-
-async function iniciar(){
- const fecha=fechaEcuador();
-
- if(fecha.year<2027){
-  document.getElementById("cover").classList.remove("hidden");
-  return;
- }
-
- document.getElementById("cover").classList.add("hidden");
-
- if(fecha.year>2027){
-  document.getElementById("finished").classList.remove("hidden");
-  return;
- }
-
- document.getElementById("calendar").classList.remove("hidden");
-
- const contenedor=document.getElementById("months");
- contenedor.innerHTML="";
-
- meses.forEach((nombre,i)=>{
-  const elemento=document.createElement("div");
-  elemento.className="month "+(i+1<=fecha.month?"unlocked":"locked");
-  elemento.textContent=(i+1<=fecha.month?"✦ ":"🔒 ")+nombre;
-  contenedor.appendChild(elemento);
- });
-
- const caja=document.getElementById("message");
+async function loadMessages(){
+ const status = document.getElementById("status");
 
  try{
-  const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-  const {data,error}=await db.rpc("get_current_month_message");
+  const {data,error} = await db.rpc(
+   "get_all_month_messages_for_test"
+  );
 
   if(error) throw error;
 
-  const registro=Array.isArray(data)?data[0]:data;
+  messages = {};
 
-  if(!registro){
-   caja.textContent="Tu mensaje todavía no está disponible.";
-   return;
-  }
+  (data || []).forEach(item=>{
+   messages[Number(item.month_number)] = item.message;
+  });
 
-  const texto=registro.message ?? registro.mensaje ??
-               registro.monthly_message ?? registro.content;
-
-  if(!texto) throw new Error("No se encontró el texto del mensaje.");
-
-  caja.innerHTML="<h2>"+meses[fecha.month-1]+"</h2>";
-  const parrafo=document.createElement("p");
-  parrafo.textContent=texto;
-  caja.appendChild(parrafo);
-
+  showMonth();
  }catch(error){
-  caja.textContent="No se pudo cargar el mensaje. Revisa la conexión.";
   console.error(error);
+  document.getElementById("messageText").textContent =
+   "No se pudieron cargar los mensajes. Revisa la conexión con Supabase.";
+  status.textContent = "Error de conexión.";
  }
 }
 
-iniciar();
+function openCalendar(){
+ document.getElementById("cover").classList.add("hidden");
+ document.getElementById("calendar").classList.remove("hidden");
+ showMonth();
+}
+
+function changeMonth(direction){
+ currentMonth += direction;
+
+ if(currentMonth < 0) currentMonth = 11;
+ if(currentMonth > 11) currentMonth = 0;
+
+ showMonth();
+}
+
+function showMonth(){
+ const month = months[currentMonth];
+
+ document.getElementById("monthName").textContent = month.name;
+ document.getElementById("decoration").textContent = month.decoration;
+
+ const box = document.getElementById("calendarBox");
+ box.className = "calendar " + month.theme;
+
+ const firstDay = new Date(2027,currentMonth,1).getDay();
+ const totalDays = new Date(2027,currentMonth+1,0).getDate();
+
+ const days = document.getElementById("days");
+ days.innerHTML = "";
+
+ for(let i=0;i<firstDay;i++){
+  const empty = document.createElement("div");
+  empty.className = "day empty";
+  days.appendChild(empty);
+ }
+
+ for(let day=1;day<=totalDays;day++){
+  const cell = document.createElement("div");
+  cell.className = "day";
+
+  if(day === 23){
+   cell.classList.add("special");
+   cell.innerHTML = '23<span class="heart">♥</span>';
+  }else{
+   cell.textContent = day;
+  }
+
+  days.appendChild(cell);
+ }
+
+ const message = messages[currentMonth+1];
+
+ document.getElementById("messageText").textContent =
+  message || "El mensaje de este mes todavía no está disponible.";
+
+ document.getElementById("messageTitle").textContent =
+  "Un mensaje para " + month.name;
+}
+
+loadMessages();
 </script>
 </body>
 </html>
